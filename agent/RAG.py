@@ -302,10 +302,15 @@ class PaperRAGSystem:
             if not file_dir.is_dir() or file_dir.name == "info.json":
                 continue
             
-            # 查找full.md文件
+            # 查找markdown文件，优先查找full.md，如果没有则查找任何.md文件
             md_file = file_dir / "full.md"
             if not md_file.exists():
-                continue
+                # 查找任何.md文件
+                md_files = list(file_dir.glob("*.md"))
+                if md_files:
+                    md_file = md_files[0]  # 使用第一个找到的.md文件
+                else:
+                    continue
             
             # 读取Markdown内容
             try:

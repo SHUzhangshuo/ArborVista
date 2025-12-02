@@ -11,7 +11,7 @@ from pathlib import Path
 class MinerUAPI:
     """MinerU API客户端 - 支持在线API和本地调用"""
     
-    def __init__(self, token=None, base_url="https://mineru.net/api/v4", use_local=False, local_url="http://127.0.0.1:30000"):
+    def __init__(self, token=None, base_url="https://mineru.net/api/v4", use_local=True, local_url="http://127.0.0.1:30000"):
         """
         初始化MinerU客户端
         

@@ -1095,9 +1095,10 @@ def register_routes(app):
             # 尝试加载向量数据库
             if not rag_system.load_vector_store(library_id=library_id):
                 return jsonify({
+                    'success': False,
                     'error': f'向量数据库不存在，请先为文库 {library_id} 构建向量数据库',
                     'hint': '可以在问答页面点击"立即构建"按钮来构建向量数据库'
-                }), 404
+                }), 200
             
             # 根据查询模式选择查询方式
             if query_mode == 'single_paper':
@@ -1147,9 +1148,10 @@ def register_routes(app):
             # 尝试加载向量数据库
             if not rag_system.load_vector_store(library_id=library_id):
                 return jsonify({
+                    'success': False,
                     'error': f'向量数据库不存在，请先为文库 {library_id} 构建向量数据库',
                     'hint': '可以在问答页面点击"立即构建"按钮来构建向量数据库'
-                }), 404
+                }), 200
             
             # 查询整个文档库
             result = rag_system.query_with_sources(question, k=4, file_id=None)
@@ -1191,7 +1193,7 @@ def register_routes(app):
                 return jsonify({
                     'success': False,
                     'error': f'文库 {library_id} 中没有找到论文，请先上传论文'
-                }), 404
+                }), 200
             
             # 构建向量数据库
             success = rag_system.build_vector_store(papers, library_id=library_id)
